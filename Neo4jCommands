@@ -1,0 +1,47 @@
+/*
+
+MATCH (n)
+RETURN n;
+
+//shows relationships
+MATCH (p:Person)-[r]->(m:Movie)
+RETURN p, r, m;
+
+//shows update is done
+MATCH (p:Person {name: 'Backend Demo Actor'})
+RETURN p;
+
+MATCH (m:Movie {title: 'Backend Demo Movie'})
+RETURN m;
+
+MATCH (p:Person {name: 'Backend Demo Actor'})
+      -[r:ACTED_IN]->
+      (m:Movie {title: 'Backend Demo Movie'})
+
+RETURN p.name AS Person,
+       p.born AS Born,
+       r.roles AS Roles,
+       m.title AS Movie,
+       m.tagline AS Tagline;
+
+//shows delete is done (no records)
+MATCH (n)
+WHERE n.name = 'Temporary Delete Person'
+   OR n.title = 'Temporary Delete Movie'
+RETURN n;
+
+//show with condtion
+MATCH (p:Person)
+WHERE p.born >= 1960
+RETURN p;
+
+MATCH (m:Movie)
+WHERE m.released > 2000
+RETURN m;
+
+MATCH (p)-[r]->(m)
+WHERE type(r) = 'ACTED_IN'
+AND r.roles IS NOT NULL
+RETURN p.name, r.roles, m.title;
+
+*/
